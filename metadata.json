@@ -1,0 +1,6 @@
+{
+  "name": "NGO Connect India",
+  "description": "Connect donors, volunteers, and verified NGOs across India with simple donations, tax receipts, volunteering, and impact tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

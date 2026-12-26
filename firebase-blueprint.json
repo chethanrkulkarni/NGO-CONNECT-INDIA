@@ -1,0 +1,236 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile, role preference, accessibility settings, and impact totals.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "name": { "type": "string", "description": "Full display name." },
+        "email": { "type": "string", "description": "Email address." },
+        "phone": { "type": "string", "description": "Indian mobile number." },
+        "city": { "type": "string", "description": "User city." },
+        "state": { "type": "string", "description": "User state." },
+        "role": { "type": "string", "enum": ["donor", "volunteer", "ngo"], "description": "Active app role." },
+        "interests": { "type": "array", "description": "Preferred charitable causes." },
+        "languageCode": { "type": "string", "enum": ["en", "hi", "kn", "ta", "te", "mr", "bn"], "description": "App language code." },
+        "textScaleLevel": { "type": "string", "enum": ["normal", "large", "extra_large"], "description": "Text size accessibility setting." },
+        "hideNameOnDonations": { "type": "boolean", "description": "Privacy toggle to hide donor name." },
+        "panNumber": { "type": "string", "description": "Optional PAN for 80G tax receipts." },
+        "totalDonatedInr": { "type": "integer", "description": "Cumulative INR donated." },
+        "volunteerHours": { "type": "integer", "description": "Cumulative volunteer hours logged." },
+        "givingStreakDays": { "type": "integer", "description": "Giving streak count." },
+        "notifyUpdates": { "type": "boolean", "description": "Receive campaign and impact updates." },
+        "notifyTaxReminder": { "type": "boolean", "description": "Receive Jan-Mar tax-saving reminders." },
+        "biometricLock": { "type": "boolean", "description": "Require device unlock preference." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "name", "role", "languageCode", "textScaleLevel", "hideNameOnDonations", "totalDonatedInr", "volunteerHours", "givingStreakDays", "createdAt", "updatedAt"]
+    },
+    "SavedNgo": {
+      "title": "SavedNgo",
+      "description": "User-bookmarked favourite NGO for quick offline access.",
+      "type": "object",
+      "properties": {
+        "ngoId": { "type": "string" },
+        "ngoName": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "primaryCause": { "type": "string" },
+        "trustScore": { "type": "integer" },
+        "verifiedBadge": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ngoId", "ngoName", "city", "state", "primaryCause", "trustScore", "verifiedBadge", "createdAt"]
+    },
+    "NgoOrganization": {
+      "title": "NgoOrganization",
+      "description": "Verified or pending NGO profile with compliance registrations and impact metrics.",
+      "type": "object",
+      "properties": {
+        "ownerUserId": { "type": "string" },
+        "name": { "type": "string" },
+        "tagline": { "type": "string" },
+        "description": { "type": "string" },
+        "primaryCause": { "type": "string" },
+        "causes": { "type": "array" },
+        "city": { "type": "string" },
+        "district": { "type": "string" },
+        "state": { "type": "string" },
+        "pincode": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "registrationNumber": { "type": "string" },
+        "darpanId": { "type": "string" },
+        "panNumber": { "type": "string" },
+        "has12A": { "type": "boolean" },
+        "has80G": { "type": "boolean" },
+        "hasFcra": { "type": "boolean" },
+        "yearStarted": { "type": "integer" },
+        "teamSize": { "type": "integer" },
+        "peopleHelped": { "type": "integer" },
+        "trustScore": { "type": "integer" },
+        "ratingAverage": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "verifiedBadge": { "type": "boolean" },
+        "disasterRelief": { "type": "boolean" },
+        "bankVerified": { "type": "boolean" },
+        "urgentNeedTitle": { "type": "string" },
+        "urgentNeedGoalInr": { "type": "integer" },
+        "urgentNeedRaisedInr": { "type": "integer" },
+        "monthlyNeeds": { "type": "array" },
+        "phone": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUserId", "name", "tagline", "description", "primaryCause", "city", "district", "state", "pincode", "registrationNumber", "yearStarted", "teamSize", "peopleHelped", "trustScore", "ratingAverage", "ratingCount", "approvalStatus", "verifiedBadge", "disasterRelief", "has12A", "has80G", "hasFcra", "bankVerified", "createdAt", "updatedAt"]
+    },
+    "DonationRecord": {
+      "title": "DonationRecord",
+      "description": "Money or goods donation receipt and recurring status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "ngoId": { "type": "string" },
+        "ngoName": { "type": "string" },
+        "ngoCity": { "type": "string" },
+        "donorDisplayName": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "currency": { "type": "string" },
+        "frequency": { "type": "string", "enum": ["one_time", "monthly", "weekly", "daily"] },
+        "paymentMethod": { "type": "string" },
+        "donationType": { "type": "string", "enum": ["money", "goods"] },
+        "goodsDetails": { "type": "string" },
+        "anonymous": { "type": "boolean" },
+        "dedicatedTo": { "type": "string" },
+        "receiptNumber": { "type": "string" },
+        "tax80GEligible": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["completed", "paused", "cancelled", "refund_requested"] },
+        "whereMoneyWentSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "ngoId", "ngoName", "ngoCity", "donorDisplayName", "amountInr", "currency", "frequency", "paymentMethod", "donationType", "anonymous", "receiptNumber", "tax80GEligible", "status", "whereMoneyWentSummary", "createdAt", "updatedAt"]
+    },
+    "VolunteerOpportunity": {
+      "title": "VolunteerOpportunity",
+      "description": "Local or online volunteering role posted by an NGO.",
+      "type": "object",
+      "properties": {
+        "ngoId": { "type": "string" },
+        "ngoName": { "type": "string" },
+        "ownerUserId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "cause": { "type": "string" },
+        "skillNeeded": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "scheduleText": { "type": "string" },
+        "durationHours": { "type": "integer" },
+        "remoteOnline": { "type": "boolean" },
+        "groupFriendly": { "type": "boolean" },
+        "spotsLeft": { "type": "integer" },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ngoId", "ngoName", "ownerUserId", "title", "description", "cause", "skillNeeded", "city", "state", "scheduleText", "durationHours", "remoteOnline", "groupFriendly", "spotsLeft", "approvalStatus", "createdAt", "updatedAt"]
+    },
+    "VolunteerApplication": {
+      "title": "VolunteerApplication",
+      "description": "User application and hour log for a volunteer opportunity.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "opportunityId": { "type": "string" },
+        "ngoId": { "type": "string" },
+        "ngoName": { "type": "string" },
+        "opportunityTitle": { "type": "string" },
+        "volunteerName": { "type": "string" },
+        "skill": { "type": "string" },
+        "hoursLogged": { "type": "integer" },
+        "under18ParentConsent": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["applied", "approved", "completed", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "opportunityId", "ngoId", "ngoName", "opportunityTitle", "volunteerName", "skill", "hoursLogged", "under18ParentConsent", "status", "createdAt", "updatedAt"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Fundraising or disaster relief campaign.",
+      "type": "object",
+      "properties": {
+        "ngoId": { "type": "string" },
+        "ngoName": { "type": "string" },
+        "ownerUserId": { "type": "string" },
+        "title": { "type": "string" },
+        "story": { "type": "string" },
+        "cause": { "type": "string" },
+        "city": { "type": "string" },
+        "goalInr": { "type": "integer" },
+        "raisedInr": { "type": "integer" },
+        "urgent": { "type": "boolean" },
+        "disasterMode": { "type": "boolean" },
+        "endDateText": { "type": "string" },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "ended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ngoId", "ngoName", "ownerUserId", "title", "story", "cause", "city", "goalInr", "raisedInr", "urgent", "disasterMode", "endDateText", "approvalStatus", "createdAt", "updatedAt"]
+    },
+    "GrievanceReport": {
+      "title": "GrievanceReport",
+      "description": "User complaint or fake NGO report for admin review.",
+      "type": "object",
+      "properties": {
+        "reporterUserId": { "type": "string" },
+        "targetNgoId": { "type": "string" },
+        "targetNgoName": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUserId", "targetNgoId", "targetNgoName", "reason", "details", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and preferences scoped to owner UID."
+    },
+    "/users/{userId}/saved_ngos/{ngoId}": {
+      "schema": { "$ref": "#/entities/SavedNgo" },
+      "description": "User saved favourite NGOs."
+    },
+    "/ngos/{ngoId}": {
+      "schema": { "$ref": "#/entities/NgoOrganization" },
+      "description": "NGO directory entries submitted by NGOs and verified by Admins."
+    },
+    "/donations/{donationId}": {
+      "schema": { "$ref": "#/entities/DonationRecord" },
+      "description": "User donation records and digital receipts."
+    },
+    "/volunteer_opportunities/{opportunityId}": {
+      "schema": { "$ref": "#/entities/VolunteerOpportunity" },
+      "description": "Volunteering drives created by NGOs."
+    },
+    "/volunteer_applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/VolunteerApplication" },
+      "description": "Volunteer signups and logged hours."
+    },
+    "/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Fundraising and disaster relief campaigns."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/GrievanceReport" },
+      "description": "Grievance and fake NGO reports for admin action."
+    }
+  }
+}
